@@ -382,9 +382,9 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition
-							Width="91*" />
-                            <ColumnDefinition
-							Width="29*" />
+							Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel
 						Orientation="Horizontal"
@@ -408,9 +408,9 @@
                             FontSize="18"
                             FontWeight="Bold"
                             Cursor="Hand"
-                            Click="CloseButton_Click" Margin="201,2,10,2" Grid.Column="1">
+                            Click="CloseButton_Click" Grid.Column="2" Width="40" Height="26" Margin="0,2,6,2" VerticalAlignment="Center">
                             <Button.Content>
-                                <svg:SvgViewbox Source="images/关闭.svg" Width="12" Height="12" />
+                                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Button.Content>
                             <Button.Style>
                                 <Style
@@ -450,9 +450,9 @@
                             FontSize="16"
                             FontWeight="Bold"
                             Cursor="Hand"
-                            Click="MinimizeButton_Click" Margin="177,2,34,2" Grid.Column="1">
+                            Click="MinimizeButton_Click" Grid.Column="1" Width="38" Height="26" Margin="0,2,0,2" VerticalAlignment="Center">
                             <Button.Content>
-                                <svg:SvgViewbox Source="images/最小化.svg" Width="14" Height="15" />
+                                <TextBlock Text="&#xE921;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Button.Content>
                             <Button.Style>
                                 <Style

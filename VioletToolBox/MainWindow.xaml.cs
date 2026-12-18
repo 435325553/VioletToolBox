@@ -20367,12 +20367,56 @@ public partial class MainWindow : Window
             }
         }
 
+        /// <summary>
+        /// 无线调试窗口在自动连接成功后调用：立即重新枚举设备列表。
+        /// 这里不能杀掉 adb server，否则刚建立的无线连接会被一起丢掉。
+        /// </summary>
+        public void RefreshDeviceDetectionAfterWirelessConnect()
+        {
+            try
+            {
+                if (DeviceDetectionToggle != null)
+                {
+                    DeviceDetectionToggle.IsChecked = false;
+                }
+                HandleStopDeviceDetection(terminateRunningTools: false);
+                if (DeviceDetectionToggle != null)
+                {
+                    DeviceDetectionToggle.IsChecked = true;
+                }
+                HandleStartDeviceDetection();
+                AddLogMessage("系统", "无线 ADB 已连接，设备列表已自动刷新");
+            }
+            catch (Exception ex)
+            {
+                AddLogMessage("错误", $"刷新无线设备列表时出错: {ex.Message}");
+            }
+        }
+
+        // 无线调试窗口只保留一个实例：重复点击只激活已有窗口，不再重复弹窗
+        private SmartTool.Window1? _wirelessDebugWindow;
+
         private void WirelessDebugButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                var win = new Window1();
+                if (_wirelessDebugWindow != null)
+                {
+                    if (_wirelessDebugWindow.WindowState == WindowState.Minimized)
+                    {
+                        _wirelessDebugWindow.WindowState = WindowState.Normal;
+                    }
+
+                    _wirelessDebugWindow.Activate();
+                    _wirelessDebugWindow.Focus();
+                    AddLogMessage("系统", "无线调试窗口已在运行，切换到已有窗口");
+                    return;
+                }
+
+                var win = new SmartTool.Window1();
                 win.Owner = this;
+                win.Closed += (_, _) => _wirelessDebugWindow = null;
+                _wirelessDebugWindow = win;
                 win.Show();
                 AddLogMessage("系统", "已打开无线调试窗口");
             }
